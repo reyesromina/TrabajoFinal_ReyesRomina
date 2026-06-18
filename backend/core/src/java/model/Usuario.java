@@ -18,6 +18,7 @@ public class Usuario {
         this.contrasena = contrasena;
         this.rol = rol;
     }
+    //agregar metodo factory
 
     public boolean verificarCredenciales(String email, String contrasena) {
         return this.email.equals(email) && this.contrasena.equals(contrasena);
