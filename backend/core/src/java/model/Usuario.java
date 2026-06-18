@@ -1,22 +1,24 @@
-// Usuario.java
+
 package model;
 
-public abstract class Usuario {
-    protected int id;
-    protected String nombre;
-    protected String apellido;
-    protected String email;
-    protected String contrasena;
+public class Usuario {
+    private int id;
+    private String nombre;
+    private String apellido;
+    private String email;
+    private String contrasena;
+    private Rol rol;
 
-    public Usuario(int id, String nombre, String apellido, String email, String contrasena) {
+    public Usuario(int id, String nombre, String apellido,
+                   String email, String contrasena, Rol rol) {
         this.id = id;
         this.nombre = nombre;
         this.apellido = apellido;
         this.email = email;
         this.contrasena = contrasena;
+        this.rol = rol;
     }
 
-    // comportamiento que TODOS los usuarios comparten
     public boolean verificarCredenciales(String email, String contrasena) {
         return this.email.equals(email) && this.contrasena.equals(contrasena);
     }
@@ -25,9 +27,11 @@ public abstract class Usuario {
         this.contrasena = nueva;
     }
 
-    // cada subclase está obligada a decir cuál es su rol
-    public abstract String getRol();
+    public Rol getRol() { return rol; }
+    public void setRol(Rol nuevo) { this.rol = nuevo; }   // caso 1.22
+    public boolean esAdministrador() { return rol == Rol.ADMINISTRADOR; }
 
-    public String getNombre() { return nombre; }
     public int getId() { return id; }
+    public String getNombre() { return nombre; }
+    public String getApellido() { return apellido; }
 }
